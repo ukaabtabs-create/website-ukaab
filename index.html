@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ukasyah 'Abdurrohman — Editor Foto</title>
-<meta name="description" content="Portofolio karya edit foto: retouching, color grading, sama manipulasi digital. Cek aja, gas!">
+<meta name="description" content="Portofolio karya edit foto: desain,DLL. Cek aja, gas!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
@@ -91,40 +91,58 @@ nav a:hover::after,nav a[aria-current]::after{right:0}
 h2{font-size:clamp(36px,6.5vw,96px);font-stretch:75%;line-height:.95;font-weight:800;letter-spacing:-.025em;text-transform:uppercase}
 .nomor{color:var(--mute)}
 
-/* TENTANG (model baru: pernyataan besar + strip foto + kartu) */
-.about{margin-top:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:clamp(40px,6vw,80px)}
-.utama{font-size:clamp(28px,4.8vw,72px);line-height:1.05;font-weight:700;font-stretch:80%;letter-spacing:-.02em;text-transform:uppercase;max-width:20ch}
-.profil{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);align-items:end}
-.foto{perspective:1000px}
-.kartu{display:block;position:relative;overflow:hidden;border-radius:999px 999px 6px 6px;aspect-ratio:3/4;background:var(--card);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,box-shadow .45s var(--ease)}
+/* TENTANG — modern bento */
+#tentang{position:relative;margin:clamp(56px,8vw,110px) var(--pad) 0;padding:clamp(28px,4.5vw,58px);border:1px solid #ffffffd9;border-radius:clamp(24px,3vw,42px);overflow:hidden;isolation:isolate;background:radial-gradient(circle at 88% 2%,#d9d4ff 0,transparent 34%),radial-gradient(circle at 8% 92%,#ffe8d4 0,transparent 30%),linear-gradient(145deg,#f7f7f7,#e8e8e8);box-shadow:0 24px 80px #0000000c}
+#tentang::before{content:"";position:absolute;width:380px;height:380px;right:-160px;top:-170px;border-radius:50%;background:#7b73ff38;filter:blur(60px);pointer-events:none;z-index:-1}
+#tentang::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:linear-gradient(#0000000b 1px,transparent 1px),linear-gradient(90deg,#0000000b 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(135deg,#000,transparent 58%)}
+#tentang .sec-head{position:relative;z-index:1}
+.about{position:relative;z-index:1;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,26px);align-items:stretch}
+.utama{grid-column:1/-1;position:relative;overflow:hidden;max-width:none;padding:clamp(28px,5vw,68px);border-radius:clamp(22px,3vw,34px);color:#f4f4f4;background:radial-gradient(circle at 85% 20%,#7770ff88,transparent 32%),linear-gradient(135deg,#171717,#2a2a2a);box-shadow:0 20px 50px #15151522;font-size:clamp(30px,4.5vw,64px);line-height:1.06;font-weight:600;font-stretch:80%;letter-spacing:-.035em;text-transform:none;text-wrap:balance}
+.utama::after{content:"✦";position:absolute;right:clamp(20px,4vw,52px);top:50%;translate:0 -50%;font-size:clamp(48px,8vw,120px);color:#ffffff1f;animation:putar 18s linear infinite}
+@keyframes putar{to{rotate:360deg}}
+.profil{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.foto{position:relative;perspective:1000px}
+.kartu{display:block;position:relative;overflow:hidden;border:8px solid #ffffffb8;border-radius:clamp(22px,3vw,36px);aspect-ratio:4/5;background:var(--card);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,box-shadow .45s var(--ease);box-shadow:0 18px 45px #00000014}
+.kartu::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff8c 50%,transparent 65%) 150% 0/250% 100% no-repeat;transition:background-position .9s}
 .kartu img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:transform .9s var(--ease),filter .8s}
+.foto:hover .kartu{box-shadow:0 26px 60px #00000026}
 .foto:hover img{transform:scale(1.06);filter:none}
-.foto figcaption{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mute)}
-.cerita p{color:var(--mute);max-width:52ch;font-size:clamp(16px,1.4vw,19px)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.stats>div{background:var(--card);border-radius:20px;padding:20px 20px 16px;transition:background .35s,color .35s,translate .45s var(--ease)}
-.stats>div:hover{background:var(--ink);color:var(--bg);translate:0 -6px}
-.stats>div:hover small{color:#a9a9a9}
-.stats b{display:block;font-size:clamp(40px,5vw,76px);font-weight:800;font-stretch:75%;line-height:1;font-variant-numeric:tabular-nums}
-.stats small{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mute)}
-.sub{display:flex;justify-content:space-between;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
-.sub span{color:var(--mute)}
-.bio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.bio>div{border:1.5px solid var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;min-height:120px;justify-content:space-between;transition:background .35s,color .35s,rotate .4s var(--ease)}
-.bio>div:hover{background:var(--ink);color:var(--bg);rotate:-1.5deg}
-.bio dt{color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase}
-.bio>div:hover dt{color:#a9a9a9}
-.bio dd{font-weight:800;font-size:clamp(17px,1.7vw,22px);line-height:1.15;font-stretch:90%}
-.layanan{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.layanan li{position:relative;background:var(--card);border-radius:20px;padding:22px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,color .35s,translate .45s var(--ease)}
-.layanan li:hover{background:var(--ink);color:var(--bg);translate:0 -8px}
-.layanan span{font-size:12px;font-weight:700;color:var(--mute)}
-.layanan b{display:block;font-size:clamp(20px,2vw,28px);font-weight:800;font-stretch:80%;text-transform:uppercase;line-height:1;margin-bottom:8px}
-.layanan small{color:var(--mute);font-size:14px;display:block}
-.layanan li:hover small,.layanan li:hover span{color:#a9a9a9}
-.layanan i{position:absolute;top:16px;right:18px;font-style:normal;font-size:20px;transition:transform .45s var(--ease)}
+.foto:hover .kartu::after{background-position:-50% 0}
+.foto-badge{position:absolute;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #ffffffb3;border-radius:99px;background:#ffffffc4;backdrop-filter:blur(12px);box-shadow:0 8px 24px #00000014;font-size:11px;font-weight:800;text-transform:uppercase}
+.foto-badge i{width:8px;height:8px;border-radius:50%;background:#2fbf71}
+.foto figcaption{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #ffffffb3;border-radius:16px;background:#ffffffbd;backdrop-filter:blur(16px);box-shadow:0 8px 24px #00000010;font-size:11px;font-weight:800;text-transform:uppercase}
+.cerita p{color:#595959;max-width:48ch;font-size:clamp(17px,1.6vw,21px);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{padding:7px 13px;border:1px solid #ffffffc9;border-radius:99px;background:#ffffff73;font-size:11px;font-weight:700;text-transform:uppercase;box-shadow:0 6px 16px #00000008}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.stats>div{border:1px solid #ffffffd6;border-radius:20px;padding:20px 18px 16px;background:#ffffff80;backdrop-filter:blur(12px);box-shadow:0 10px 28px #00000008;transition:background .35s,color .35s,translate .45s var(--ease),box-shadow .35s}
+.stats>div:hover{background:var(--ink);color:var(--bg);translate:0 -6px;box-shadow:0 16px 32px #00000020}
+.stats>div:hover small{color:#b9b9b9}
+.stats b{display:block;font-size:clamp(38px,4.6vw,70px);font-weight:800;font-stretch:75%;line-height:1;font-variant-numeric:tabular-nums}
+.stats small{display:block;margin-top:8px;font-size:11px;font-weight:700;text-transform:uppercase;color:#666}
+.about-card{border:1px solid #ffffffd9;border-radius:clamp(22px,2.6vw,30px);padding:clamp(22px,3vw,34px);background:#ffffff72;backdrop-filter:blur(18px);box-shadow:0 16px 40px #0000000a}
+.bio-card{grid-column:span 7}
+.service-card{grid-column:span 5}
+.sub{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:18px}
+.sub span{display:inline-flex;padding:4px 9px;border:1px solid #00000012;border-radius:99px;color:#666;font-size:10px;background:#ffffff80}
+.bio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bio>div{border:1px solid #ffffffd9;border-radius:17px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:112px;justify-content:space-between;background:#ffffff70;box-shadow:0 8px 20px #00000006;transition:background .35s,color .35s,translate .4s var(--ease),box-shadow .35s}
+.bio>div:hover{background:var(--ink);color:var(--bg);translate:0 -4px;box-shadow:0 14px 28px #0000001f}
+.bio dt{color:#6d6d6d;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.bio>div:hover dt{color:#b9b9b9}
+.bio dd{font-weight:800;font-size:clamp(15px,1.5vw,20px);line-height:1.2;font-stretch:90%}
+.layanan{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.layanan li{position:relative;overflow:hidden;border:1px solid #ffffffc9;border-radius:17px;padding:18px;min-height:156px;display:flex;flex-direction:column;justify-content:space-between;background:#ffffff75;box-shadow:0 8px 20px #00000006;transition:background .35s,color .35s,translate .45s var(--ease),box-shadow .35s}
+.layanan li::before{content:"";position:absolute;inset:auto -30px -50px auto;width:120px;height:120px;border-radius:50%;background:#7b73ff14;filter:blur(10px);transition:background .35s}
+.layanan li:hover{background:var(--ink);color:var(--bg);translate:0 -6px;box-shadow:0 16px 32px #00000020}
+.layanan li:hover::before{background:#8f88ff3b}
+.layanan span{font-size:10px;font-weight:800;color:#6d6d6d}
+.layanan b{position:relative;display:block;font-size:clamp(17px,1.7vw,23px);font-weight:800;font-stretch:80%;text-transform:uppercase;line-height:1;margin-bottom:8px}
+.layanan small{position:relative;color:#666;font-size:12px;display:block}
+.layanan li:hover small,.layanan li:hover span{color:#b9b9b9}
+.layanan i{position:absolute;top:16px;right:16px;font-style:normal;font-size:18px;transition:transform .45s var(--ease)}
 .layanan li:hover i{transform:rotate(45deg)}
-.cta{align-self:flex-start}
+.cta{grid-column:1/-1;justify-self:center;align-self:center;box-shadow:0 12px 28px #00000015}
 
 /* GALERI (model baru: grid masonry) */
 #galeri{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
@@ -200,9 +218,13 @@ h2{font-size:clamp(36px,6.5vw,96px);font-stretch:75%;line-height:.95;font-weight
 .kursor.label{mix-blend-mode:normal}
 .kursor.label span{width:90px;height:90px;margin:-45px 0 0 -45px;background:var(--ink);border-color:var(--ink);color:#fff}
 
+@media(max-width:1000px){
+  .bio-card,.service-card{grid-column:1/-1}
+  .layanan{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(max-width:860px){
   .profil{grid-template-columns:minmax(0,1fr)}
-  .foto{max-width:360px}
+  .foto{max-width:440px}
   .bio{grid-template-columns:repeat(2,minmax(0,1fr))}
   .layanan{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kartu-kontak{grid-template-columns:minmax(0,1fr)}
@@ -217,10 +239,15 @@ h2{font-size:clamp(36px,6.5vw,96px);font-stretch:75%;line-height:.95;font-weight
   .logo span{display:none}
   nav{gap:12px}
   nav a{font-size:12px}
-  .stats{gap:8px}
-  .stats>div{padding:14px 12px}
+  #tentang{margin-inline:10px;padding:22px}
+  .utama{padding:26px 24px;font-size:clamp(27px,8vw,38px)}
+  .foto-badge{top:14px;right:14px;padding:8px 11px;font-size:9px}
+  .foto figcaption{left:14px;right:14px;bottom:14px;padding:10px 12px;font-size:9px}
+  .stats{grid-template-columns:minmax(0,1fr);gap:8px}
+  .stats>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
+  .stats small{margin-top:0;text-align:right}
   .bio,.layanan{grid-template-columns:minmax(0,1fr)}
-  .layanan li{min-height:150px}
+  .layanan li{min-height:142px}
   #rel{columns:2 140px;column-gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -252,8 +279,8 @@ h2{font-size:clamp(36px,6.5vw,96px);font-stretch:75%;line-height:.95;font-weight
       <span class="ln"><span class="out">'Abdurrohman</span></span>
     </h1>
     <div class="hero-foot">
-      <p>Retouching, color grading, sama manipulasi digital biar foto lo kerasa hidup banget.</p>
-      <p>5+ tahun ngedit &bull; Potret, produk, sama konsep kreatif yang nyeleneh</p>
+      <p>Desai.</p>
+      <p>1+ tahun ngedit sama konsep kreatif yang nyeleneh</p>
       <a class="scroll" href="#tentang"><span>Gas scroll</span><i></i></a>
     </div>
   </div>
@@ -272,37 +299,40 @@ h2{font-size:clamp(36px,6.5vw,96px);font-stretch:75%;line-height:.95;font-weight
 
     <div class="profil">
       <figure class="foto">
-                <span class="kartu"><img src="profil.jpg" style="object-position:30% 50%" alt="Foto Ukasyah 'Abdurrohman"></span>
+        <span class="kartu"><img src="profil.jpg" style="object-position:30% 50%" alt="Foto Ukasyah 'Abdurrohman"></span>
+        <span class="foto-badge"><i></i>1+ Tahun ngoprek</span>
         <figcaption><span>Ukasyah 'Abdurrohman</span><span>Purbalingga</span></figcaption>
       </figure>
       <div class="cerita">
-        <p>Halo, gue Ukasyah. Di sini ada karya ane.</p>
+        <p>Halo, gue Ukasyah. Gue bikin potret, desain, sama visual kreatif biar hasil editnya nggak cuma bagus, tapi juga punya karakter.</p>
+        <div class="chips" aria-label="Spesialisasi">
+          <span>Potret</span><span>Produk</span><span>Sinematik</span><span>Manipulasi</span>
+        </div>
         <div class="stats">
-          <div><b><span data-count="5">5</span>+</b><small>Tahun ngedit</small></div>
-          <div><b><span data-count="12" id="nKarya">12</span></b><small>Karya di galeri</small></div>
-          <div><b><span data-count="4">4</span></b><small>Jasa andalan</small></div>
+          <div><b><span data-count="1">1</span>+</b><small>Tahun ngedit</small></div>
+          <div><b><span data-count="3" id="nKarya">3</span></b><small>Karya di galeri</small></div>
+          <div><b><span data-count="0">0</span></b><small>Jasa andalan</small></div>
         </div>
       </div>
     </div>
 
-    <div>
+    <div class="about-card bio-card">
       <h3 class="sub">Profil singkat <span>/ 01</span></h3>
       <dl class="bio">
         <div><dt>Nama</dt><dd>Ukasyah 'Abdurrohman</dd></div>
         <div><dt>Nama beken</dt><dd>Uka</dd></div>
         <div><dt>Asal</dt><dd>Purbalingga, Jawa Tengah</dd></div>
-        <div><dt>Jago di</dt><dd>Retouching &amp; color grading</dd></div>
-        <div><dt>Senjata</dt><dd>Photoshop &amp; Lightroom</dd></div>
+        <div><dt>Jago di</dt><dd>Retouching &amp; ngedit tipis tipis</dd></div>
+        <div><dt>Senjata</dt><dd>Photoshop &amp; ngoding tipis tipis</dd></div>
         <div><dt>Prinsip</dt><dd>Detail kecil, dampak gede</dd></div>
       </dl>
     </div>
 
-    <div>
+    <div class="about-card service-card">
       <h3 class="sub">Jasa <span>/ 02</span></h3>
       <ol class="layanan">
-        <li><span>01</span><div><b>Retouching</b><small>Poles kulit, rambut, sampe detail halus</small></div><i aria-hidden="true">↗</i></li>
-        <li><span>02</span><div><b>Color grading</b><small>Warna ala film, konsisten abis</small></div><i aria-hidden="true">↗</i></li>
-        <li><span>03</span><div><b>Manipulasi foto</b><small>Gabungin beberapa elemen jadi satu</small></div><i aria-hidden="true">↗</i></li>
+                <li><span>02</span><div><b>ngedit</b><small>Poster dll</small></div><i aria-hidden="true">↗</i></li>
+        <li><span>03</span><div><b>ngoding</b><small>bikin website</small></div><i aria-hidden="true">↗</i></li>
         <li><span>04</span><div><b>Edit produk</b><small>Bersih, tajem, siap laku</small></div><i aria-hidden="true">↗</i></li>
       </ol>
     </div>
